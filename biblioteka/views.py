@@ -1,5 +1,6 @@
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 from .models import Author, Book
+from .forms import AuthorForm, BookForm
 
 
 def home(request):
@@ -40,6 +41,52 @@ def book_detail(request, book_id):
     return render(request, "biblioteka/book_detail.html", context)
 
 
+def book_add(request):
+    if request.method == "POST":
+        form = BookForm(request.POST)
+        if form.is_valid():
+            book = form.save()
+            return redirect("book_detail", book_id=book.id)
+    else:
+        form = BookForm()
+
+    context = {
+        "form": form,
+    }
+    return render(request, "biblioteka/book_form.html", context)
+
+
+def book_edit(request, book_id):
+    book = get_object_or_404(Book, id=book_id)
+
+    if request.method == "POST":
+        form = BookForm(request.POST, instance=book)
+        if form.is_valid():
+            form.save()
+            return redirect("book_detail", book_id=book.id)
+    else:
+        form = BookForm(instance=book)
+
+    context = {
+        "form": form,
+        "book": book,
+    }
+    return render(request, "biblioteka/book_form.html", context)
+
+
+def book_delete(request, book_id):
+    book = get_object_or_404(Book, id=book_id)
+
+    if request.method == "POST":
+        book.delete()
+        return redirect("book_list")
+
+    context = {
+        "book": book,
+    }
+    return render(request, "biblioteka/book_confirm_delete.html", context)
+
+
 def author_list(request):
     authors = Author.objects.all().order_by("last_name", "first_name")
     context = {
@@ -54,6 +101,52 @@ def author_detail(request, author_id):
         "author": author,
     }
     return render(request, "biblioteka/author_detail.html", context)
+
+
+def author_add(request):
+    if request.method == "POST":
+        form = AuthorForm(request.POST)
+        if form.is_valid():
+            author = form.save()
+            return redirect("author_detail", author_id=author.id)
+    else:
+        form = AuthorForm()
+
+    context = {
+        "form": form,
+    }
+    return render(request, "biblioteka/author_form.html", context)
+
+
+def author_edit(request, author_id):
+    author = get_object_or_404(Author, id=author_id)
+
+    if request.method == "POST":
+        form = AuthorForm(request.POST, instance=author)
+        if form.is_valid():
+            form.save()
+            return redirect("author_detail", author_id=author.id)
+    else:
+        form = AuthorForm(instance=author)
+
+    context = {
+        "form": form,
+        "author": author,
+    }
+    return render(request, "biblioteka/author_form.html", context)
+
+
+def author_delete(request, author_id):
+    author = get_object_or_404(Author, id=author_id)
+
+    if request.method == "POST":
+        author.delete()
+        return redirect("author_list")
+
+    context = {
+        "author": author,
+    }
+    return render(request, "biblioteka/author_confirm_delete.html", context)
 
 
 def contact(request):

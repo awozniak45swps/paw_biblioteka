@@ -4,15 +4,25 @@
 
 {% block content %}
     <section>
-        <h2>Autorzy</h2>
+        <h2>Lista autorów</h2>
 
-        <div class="author-list">
+        <p>
+            <a
+                class="button-link"
+                href="{% url 'author_add' %}"
+                style="width: 100%; box-sizing: border-box; text-align: center; margin-bottom: 1rem;"
+            >
+                Dodaj autora
+            </a>
+        </p>
+
+        <div class="book-list">
             {% for author in authors %}
-                <article class="author-card">
+                <article class="book-card">
                     <h3>{{ author.first_name }} {{ author.last_name }}</h3>
 
                     <p>
-                        Liczba książek: {{ author.books.count }}
+                        <strong>Liczba książek:</strong> {{ author.books.count }}
                     </p>
 
                     <a class="button-link" href="{% url 'author_detail' author.id %}">

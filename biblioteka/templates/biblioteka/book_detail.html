@@ -41,10 +41,27 @@
             <p>{{ book.description }}</p>
         {% endif %}
 
-        <p>
-            <a class="button-link" href="{% url 'book_list' %}">
-                Powrót do listy
+        <div class="form-actions">
+            <a
+                class="button-link"
+                href="{% url 'book_edit' book.id %}"
+            >
+                Edytuj
             </a>
-        </p>
+
+            <a
+                class="button-link danger-link"
+                href="{% url 'book_delete' book.id %}"
+            >
+                Usuń
+            </a>
+
+            <a
+                class="button-link"
+                href="{% url 'book_list' %}"
+            >
+                Powrót
+            </a>
+        </div>
     </section>
 {% endblock %}
