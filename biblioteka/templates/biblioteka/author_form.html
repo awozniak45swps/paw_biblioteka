@@ -1,0 +1,52 @@
+{% extends "biblioteka/base.html" %}
+
+{% block title %}
+    {% if author %}
+        Edytuj {{ author.first_name }} {{ author.last_name }}
+    {% else %}
+        Dodaj autora
+    {% endif %}
+    — Biblioteka
+{% endblock %}
+
+{% block content %}
+    <section class="form-section">
+        <h2>
+            {% if author %}
+                Edytuj autora
+            {% else %}
+                Dodaj autora
+            {% endif %}
+        </h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            {{ form.as_p }}
+
+            <div class="form-actions">
+                <button type="submit">
+                    Zapisz
+                </button>
+
+                {% if author %}
+                    <a
+                        class="button-link"
+                        href="{% url 'author_detail' author.id %}"
+                    >
+                        Anuluj
+                    </a>
+                {% else %}
+                    <a
+                        class="button-link"
+                        href="{% url 'author_list' %}"
+                    >
+                        Anuluj
+                    </a>
+                {% endif %}
+            </div>
+        </form>
+    </section>
+{% endblock %}

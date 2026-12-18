@@ -1,0 +1,62 @@
+{% extends "biblioteka/base.html" %}
+
+{% block title %}Autorzy — Biblioteka{% endblock %}
+
+{% block content %}
+    <section>
+        <h2>Lista autorów</h2>
+
+        {% if perms.biblioteka.add_author %}
+            <p>
+                <a
+                    class="button-link"
+                    href="{% url 'author_add' %}"
+                    style="width: 100%; box-sizing: border-box; text-align: center; margin-bottom: 1rem;"
+                >
+                    Dodaj autora
+                </a>
+            </p>
+        {% endif %}
+
+        <div class="book-list">
+            {% for author in authors %}
+                <article class="book-card">
+                    <h3>{{ author.first_name }} {{ author.last_name }}</h3>
+
+                    <p>
+                        <strong>Liczba książek:</strong> {{ author.books.count }}
+                    </p>
+
+                    <div class="card-actions">
+                        <a
+                            class="button-link"
+                            href="{% url 'author_detail' author.id %}"
+                        >
+                            Szczegóły
+                        </a>
+
+                        {% if perms.biblioteka.change_author %}
+                            <a
+                                class="button-link"
+                                href="{% url 'author_edit' author.id %}"
+                            >
+                                Edytuj
+                            </a>
+                        {% endif %}
+
+                        {% if perms.biblioteka.delete_author and perms.biblioteka.delete_book %}
+                            <a
+                                class="button-link danger-link"
+                                href="{% url 'author_delete' author.id %}"
+                            >
+                                Usuń
+                            </a>
+                        {% endif %}
+                    </div>
+                </article>
+            {% empty %}
+                <p>Brak autorów do wyświetlenia.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

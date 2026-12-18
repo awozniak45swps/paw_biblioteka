@@ -1,0 +1,52 @@
+{% extends "biblioteka/base.html" %}
+
+{% block title %}
+    {% if book %}
+        Edytuj {{ book.title }}
+    {% else %}
+        Dodaj książkę
+    {% endif %}
+    — Biblioteka
+{% endblock %}
+
+{% block content %}
+    <section class="form-section">
+        <h2>
+            {% if book %}
+                Edytuj książkę
+            {% else %}
+                Dodaj książkę
+            {% endif %}
+        </h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            {{ form.as_p }}
+
+            <div class="form-actions">
+                <button type="submit">
+                    Zapisz
+                </button>
+
+                {% if book %}
+                    <a
+                        class="button-link"
+                        href="{% url 'book_detail' book.id %}"
+                    >
+                        Anuluj
+                    </a>
+                {% else %}
+                    <a
+                        class="button-link"
+                        href="{% url 'book_list' %}"
+                    >
+                        Anuluj
+                    </a>
+                {% endif %}
+            </div>
+        </form>
+    </section>
+{% endblock %}

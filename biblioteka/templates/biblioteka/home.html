@@ -1,0 +1,60 @@
+{% extends "biblioteka/base.html" %}
+{% load static %}
+
+{% block title %}
+    Strona główna — Biblioteka
+{% endblock %}
+
+
+{% block content %}
+    {% if user.is_authenticated %}
+
+        <section>
+            <h2>Witaj w Bibliotece</h2>
+
+            <p>
+                Projekt ćwiczeniowy rozwijany podczas laboratoriów.
+            </p>
+
+            <p>
+                W kolejnych zajęciach aplikacja będzie rozbudowywana
+                o bazę danych, formularze i logowanie użytkowników.
+            </p>
+            <img
+                class="library-image"
+                src="{% static 'biblioteka/images/library.jpg' %}"
+                alt="Wnętrze biblioteki"
+            >
+        </section>
+
+        <section>
+            <h2>Planowane funkcje</h2>
+
+            <ul>
+                <li>lista książek,</li>
+                <li>autorzy,</li>
+                <li>dodawanie i edycja danych,</li>
+                <li>logowanie użytkowników,</li>
+                <li>wypożyczenia.</li>
+            </ul>
+        </section>
+
+    {% else %}
+
+        <section>
+            <h2>Witaj w Bibliotece!</h2>
+
+            <p>
+                Zaloguj się, aby przeglądać książki i autorów.
+            </p>
+
+            <a
+                class="button-link"
+                href="{% url 'login' %}"
+            >
+                Zaloguj się
+            </a>
+        </section>
+
+    {% endif %}
+{% endblock %}
